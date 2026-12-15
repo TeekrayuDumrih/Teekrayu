@@ -1,6 +1,36 @@
 #include <iostream>
+#include <cmath>
 
 using namespace std;
+
+double PI = 3.1415926535;
+double deg2rad(double deg){
+    return deg * PI / 180.0;
+}
+
+double rad2deg(double rad){
+    return rad * 180.0 / PI;
+}
+
+double findXComponent(double l1, double l2, double a1, double a2){
+    return l1 * cos(a1) + l2 * cos(a2);
+}
+
+double findYComponent(double l1, double l2, double a1, double a2){
+    return l1 * sin(a1) + l2 * sin(a2);
+}
+
+double pythagoras(double x,double y){
+    return sqrt(x * x + y * y);
+}
+
+void showResult(double lenght, double direction){
+    cout << "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%" << endl;
+    cout << "Length of the resultant vector = " << lenght << endl;
+    cout << "Direction of the resultant vector (deg) = " << direction << endl;
+    cout << "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%" << endl;
+}
+
 
 int main(){
     double l1,l2,a1,a2,xcomp,ycomp,result_vec_length,result_vec_direction;
@@ -20,5 +50,4 @@ int main(){
     result_vec_length = pythagoras(xcomp,ycomp);
     result_vec_direction = rad2deg(atan2(ycomp,xcomp)); 
 
-    showResult(result_vec_length,result_vec_direction);
-}
+    s
